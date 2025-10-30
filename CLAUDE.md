@@ -72,6 +72,17 @@ python scripts/vis_robot_motion.py --robot <robot_name> --robot_motion_path <pat
 
 Add `--record_video --video_path <output.mp4>` to any visualization command to record video.
 
+### Evaluation Pipeline
+```bash
+# Evaluate single motion
+mjpython scripts/evaluate_retargeting.py --bvh_file <path> --robot <robot_name> --save_results <results.json>
+
+# Evaluate entire dataset
+mjpython scripts/evaluate_retargeting.py --bvh_folder <dataset_path> --robot <robot_name> --save_results <results.json>
+
+# Visualize evaluation results
+python scripts/visualize_evaluation_results.py --results_file <results.json> --output_dir <plots_dir>
+```
 ## Key Technical Details
 
 - **IK Solver**: Uses mink library with configurable solver (default: "daqp") and damping (default: 5e-1)
